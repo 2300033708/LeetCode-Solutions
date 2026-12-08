@@ -1,17 +1,15 @@
 class Solution {
     public int maximumDifference(int[] nums) {
         int ans = -1;
-        for(int i = 0;i < nums.length-1; i++){
-            for(int j = i+1; j < nums.length; j++){
-                int a = nums[i];
-                int b = nums[j];
-                if(a < b){
-                int temp = nums[j] - nums[i];
-               ans = Math.max(ans,temp);
+        int n = nums.length;
+        int low = nums[0];
+        for(int i = 1; i < n; i++){
+            if(low < nums[i]){
+                ans = Math.max(ans,nums[i]-low);
             }
-            
+            if(nums[i] < low){
+                low = nums[i];
             }
         }
         return ans;
-    }
-}
+    } }
