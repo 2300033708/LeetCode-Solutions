@@ -1,17 +1,15 @@
 class Solution {
     public int numIdenticalPairs(int[] nums) {
         int n = nums.length;
-        int count = 0;
+        int ans = 0;
+        HashMap<Integer,Integer> hm = new HashMap<>();
         for(int i = 0; i < n; i++){
-            for(int j = i + 1; j < n; j++){
-                if(nums[i] == nums[j]){
-                    if(i < j){
-                        count++;
-                    }
-                }
+            if(hm.containsKey(nums[i])){
+                ans = ans + hm.get(nums[i]);
+                hm.put(nums[i], hm.get(nums[i])+1);
+            }else{
+                hm.put(nums[i],1);
             }
         }
-        return count;
-    }
-
-}
+        return ans;
+    } }
